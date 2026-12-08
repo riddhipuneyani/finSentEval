@@ -30,6 +30,9 @@ Designed for Google Colab with a free-tier T4 GPU.
 2. Run all cells top to bottom. The install cell pins `datasets==2.20.0` (later versions dropped support for the legacy PhraseBank loading script) and the `Trainer` call auto-detects whether your `transformers` version expects `tokenizer=` or `processing_class=`.
 3. Full run (60 fine-tuning runs, 180 test-set evaluations) takes roughly 60–90 minutes on a T4.
 4. Outputs: per-seed prediction files, aggregated results tables (in-domain, cross-dataset, leakage decomposition, error taxonomy), and the three figures used in the paper (`fig_multidataset_comparison.png`, `fig_seed_boxplots.png`, `fig_error_taxonomy.png`).
+5. - `FinSentEval_v4.ipynb` - Colab notebook (GPU) that runs all experiments; results are saved to results_v4.csv.
+6.- `analyze_v4.py` - statistics and tables: `python analyze_v4.py --results revision1/data/results_v4.csv --legacy revision1/data/all_metrics.csv --overlap revision1/data/overlap_report.json --annot revision1/data/annotation_sheet_AUTHOR.csv --out v4_out`
+7.- `revision1/data/` - per-run results (10 seeds), overlap report, validation annotations.
 
 ## Reproducibility
 
